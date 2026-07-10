@@ -11,7 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'role', 'rpps', 'rpps_verified', 'avatar', 'phone'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -31,17 +31,17 @@ class User extends Authenticatable
         ];
     }
     public function sessions()
-{
-    return $this->hasMany(TestSession::class);
-}
+    {
+        return $this->hasMany(TestSession::class);
+    }
 
-public function results()
-{
-    return $this->hasMany(Result::class);
-}
+    public function results()
+    {
+        return $this->hasMany(Result::class);
+    }
 
-public function consent()
-{
-    return $this->hasOne(Consent::class);
-}
+    public function consent()
+    {
+        return $this->hasOne(Consent::class);
+    }
 }
